@@ -258,11 +258,21 @@ public class OfferDetailController implements Initializable {
      * @throws RuntimeException si no se pueden cargar las entrevistas
      */
     private void loadInterviews() {
-        var interviews = interviewDAO.findAll().stream()
-                .filter(interview -> offer.getId().equals(interview.getOffer().getId()))
-                .toList();
-        tvDetailInterviews.getItems().setAll(interviews);
-        lbDetailInterviewCount.setText(String.valueOf(interviews.size()));
+
+        try {
+            var interviews =
+                    interviewService.findByOfferId(offer.getId());
+
+            tvDetailInterviews.getItems().setAll(interviews);
+
+            lbDetailInterviewCount.setText(
+                    String.valueOf(interviews.size()));
+
+        } catch (RuntimeException exception) {
+
+            showError("No se pudo cargar el historial: "
+                    + exception.getMessage());
+        }
     }
 
     /**

@@ -117,7 +117,7 @@ public class OfferController implements Initializable {
     private Label lbDynamicInterviews;
 
     private final BasicDAO<Offer> offerDAO;
-    InterviewService interviewService;
+    private final InterviewService interviewService;
     private final BasicDAO<Company> companyDAO;
     private final ObservableList<Offer> allOffers = FXCollections.observableArrayList();
 
@@ -125,11 +125,13 @@ public class OfferController implements Initializable {
      * Crea el controlador con los datos que necesita la pantalla de candidaturas.
      *
      * @param offerDAO DAO de candidaturas
-     * @param interviewDAO DAO de entrevistas, para los contadores y el borrado
      * @param companyDAO DAO de empresas para el filtro de empresas
      */
-    public OfferController(BasicDAO<Offer> offerDAO, BasicDAO<Interview> interviewDAO,
-                           BasicDAO<Company> companyDAO) {
+    public OfferController(
+            BasicDAO<Offer> offerDAO,
+            InterviewService interviewService,
+            BasicDAO<Company> companyDAO) {
+
         this.offerDAO = offerDAO;
         this.interviewService = interviewService;
         this.companyDAO = companyDAO;

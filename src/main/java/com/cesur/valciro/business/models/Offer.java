@@ -63,4 +63,7 @@ public class Offer {
                 ? null
                 : status.name().toLowerCase(Locale.ROOT);
     }
+
+    @ManyToMany(mappedBy = "offers", fetch = FetchType.LAZY)
+    private List<Contact> contacts = new ArrayList<>();
 }

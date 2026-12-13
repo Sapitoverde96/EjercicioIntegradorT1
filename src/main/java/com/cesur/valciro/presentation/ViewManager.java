@@ -54,7 +54,6 @@ public class ViewManager {
      *
      * @param companyDAO   DAO de empresas
      * @param offerDAO     DAO de ofertas
-     * @param interviewDAO DAO de entrevistas
      */
     public static void setDAOs(
             BasicDAO<Company> companyDAO,
