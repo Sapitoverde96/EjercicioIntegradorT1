@@ -254,11 +254,11 @@
                   <Insets bottom="10.0" top="15.0" />
                </padding>
             </Button>
-            <Button fx:id="btStats" alignment="CENTER" contentDisplay="TOP" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="Estadísticas" HBox.hgrow="ALWAYS">
+            <Button fx:id="btStats" alignment="CENTER" contentDisplay="TOP" onAction="#goToStatistics" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="Estadísticas" HBox.hgrow="ALWAYS">
                <graphic>
                   <ImageView fx:id="ivStats" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../ChartLight.png" />
+                        <Image url="@../ChartGreen.png" />
                      </image>
                   </ImageView>
                </graphic>

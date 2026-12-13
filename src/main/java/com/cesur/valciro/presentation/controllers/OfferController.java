@@ -153,6 +153,14 @@ public class OfferController implements Initializable {
     public void goToOffers(ActionEvent actionEvent) {
         ViewManager.changeToWithInjection("offer-view", "Jobflow: Candidaturas");
     }
+    @FXML
+    public void goToStatistics(ActionEvent actionEvent) {
+
+        ViewManager.changeToWithInjection(
+                "statistics-view",
+                "Jobflow: Estadísticas"
+        );
+    }
 
     @FXML
     public void goToCompanies(ActionEvent actionEvent) {

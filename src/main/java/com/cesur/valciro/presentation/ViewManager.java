@@ -15,7 +15,10 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-
+import com.cesur.valciro.business.services.StatisticsService;
+import com.cesur.valciro.data.config.SessionFactoryProvider;
+import com.cesur.valciro.data.repositories.StatisticsRepository;
+import com.cesur.valciro.presentation.controllers.StatisticsController;
 /**
  * Cambia entre las ventanas de la aplicación y de guardar
  * los datos que cada una necesita.
@@ -117,6 +120,12 @@ public class ViewManager {
             case "company-view" -> new CompanyController(companyDAO, offerDAO);
             case "interview-view" -> new InterviewController(
                     offerDAO, interviewDAO, interviewOffer, interviewToEdit, returnToOfferDetail);
+            case "statistics-view" -> new StatisticsController(
+                    new StatisticsService(
+                            SessionFactoryProvider.getSessionFactory(),
+                            new StatisticsRepository()
+                    )
+            );
             default -> throw new IllegalArgumentException("Invalid view name: " + viewName);
         });
         try {
