@@ -18,7 +18,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-
+import com.cesur.valciro.business.services.InterviewService;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -65,19 +65,22 @@ public class OfferDetailController implements Initializable {
     private TableColumn<Interview, String> tcDetailInterviewNotes;
 
     private final BasicDAO<Offer> offerDAO;
-    private final BasicDAO<Interview> interviewDAO;
+    private final InterviewService interviewService;
     private Offer offer;
 
     /**
      * Preapara el controlador con la candidtura
      *
      * @param offerDAO     acceso a los datos de las candidaturas
-     * @param interviewDAO acceso a los datos de las entrevistas
      * @param offer        candidatura que se quiere ver
      */
-    public OfferDetailController(BasicDAO<Offer> offerDAO, BasicDAO<Interview> interviewDAO, Offer offer) {
+    public OfferDetailController(
+            BasicDAO<Offer> offerDAO,
+            InterviewService interviewService,
+            Offer offer) {
+
         this.offerDAO = offerDAO;
-        this.interviewDAO = interviewDAO;
+        this.interviewService = interviewService;
         this.offer = offer;
     }
 
@@ -157,8 +160,16 @@ public class OfferDetailController implements Initializable {
             return;
         }
 
-        interviewDAO.deleteById(selected.getId());
-        loadInterviews();
+        try {
+
+            interviewService.deleteById(selected.getId());
+
+            loadInterviews();
+
+        } catch (RuntimeException exception) {
+
+            showError(exception.getMessage());
+        }
     }
 
     /**

@@ -31,7 +31,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-
+import com.cesur.valciro.business.services.InterviewService;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -117,7 +117,7 @@ public class OfferController implements Initializable {
     private Label lbDynamicInterviews;
 
     private final BasicDAO<Offer> offerDAO;
-    private final BasicDAO<Interview> interviewDAO;
+    InterviewService interviewService;
     private final BasicDAO<Company> companyDAO;
     private final ObservableList<Offer> allOffers = FXCollections.observableArrayList();
 
@@ -131,7 +131,7 @@ public class OfferController implements Initializable {
     public OfferController(BasicDAO<Offer> offerDAO, BasicDAO<Interview> interviewDAO,
                            BasicDAO<Company> companyDAO) {
         this.offerDAO = offerDAO;
-        this.interviewDAO = interviewDAO;
+        this.interviewService = interviewService;
         this.companyDAO = companyDAO;
     }
 
@@ -215,9 +215,8 @@ public class OfferController implements Initializable {
             return;
         }
 
-        long interviewCount = interviewDAO.findAll().stream()
-                .filter(interview -> interview.getOffer().getId().equals(selected.getId()))
-                .count();
+        long interviewCount =
+                interviewService.findByOfferId(selected.getId()).size();
 
         if (interviewCount > 0) {
             ButtonType back = new ButtonType("Volver", ButtonBar.ButtonData.CANCEL_CLOSE);
@@ -397,7 +396,8 @@ public class OfferController implements Initializable {
         lbDynamicPendings.setText(String.valueOf(allOffers.stream()
                 .filter(offer -> offer.getStatus() == OfferStatus.PENDING)
                 .count()));
-        lbDynamicInterviews.setText(String.valueOf(interviewDAO.findAll().size()));
+        lbDynamicInterviews.setText(
+                String.valueOf(interviewService.findAll().size()));
     }
 
     private void showError(String message) {

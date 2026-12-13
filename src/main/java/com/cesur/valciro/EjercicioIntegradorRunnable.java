@@ -3,7 +3,8 @@ package com.cesur.valciro;
 import com.cesur.valciro.data.config.DatabaseInitializer;
 import com.cesur.valciro.data.config.DatasourceFactory;
 import com.cesur.valciro.data.dao.CompanyDAO;
-import com.cesur.valciro.data.dao.InterviewDAO;
+import com.cesur.valciro.business.services.InterviewService;
+import com.cesur.valciro.data.repositories.InterviewRepository;
 import com.cesur.valciro.data.dao.OfferDAO;
 import com.cesur.valciro.presentation.ViewManager;
 import com.cesur.valciro.data.config.SessionFactoryProvider;
@@ -36,7 +37,10 @@ public class EjercicioIntegradorRunnable extends Application {
         ViewManager.setDAOs(
                 new CompanyDAO(DatasourceFactory.getDataSource()),
                 new OfferDAO(DatasourceFactory.getDataSource()),
-                new InterviewDAO(DatasourceFactory.getDataSource())
+                new InterviewService(
+                        sessionFactory,
+                        new InterviewRepository()
+                )
         );
         ViewManager.changeToWithInjection("offer-view", "Jobflow: Candidaturas");
         stage.show();

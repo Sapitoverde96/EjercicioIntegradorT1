@@ -22,7 +22,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.util.StringConverter;
-
+import com.cesur.valciro.business.services.InterviewService;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -72,7 +72,7 @@ public class InterviewController implements Initializable {
     private Label lbInterviewCount;
 
     private final BasicDAO<Offer> offerDAO;
-    private final BasicDAO<Interview> interviewDAO;
+    private final InterviewService interviewService;
     private final Offer contextOffer;
     private final Interview interviewToEdit;
     private final boolean returnToDetail;
@@ -82,14 +82,18 @@ public class InterviewController implements Initializable {
      * Crea el controlador con los datos que necesita la pantalla de entrevistas.
      *
      * @param offerDAO DAO de candidaturas, para rellenar la lista de ofertas
-     * @param interviewDAO DAO de entrevistas, para consultarlas y guardarlas
      * @param contextOffer candidatura desde la que se abre la pantalla
      * @param interviewToEdit entrevista que se quiere editar
      */
-    public InterviewController(BasicDAO<Offer> offerDAO, BasicDAO<Interview> interviewDAO,
-                               Offer contextOffer, Interview interviewToEdit, boolean returnToDetail) {
+    public InterviewController(
+            BasicDAO<Offer> offerDAO,
+            InterviewService interviewService,
+            Offer contextOffer,
+            Interview interviewToEdit,
+            boolean returnToDetail) {
+
         this.offerDAO = offerDAO;
-        this.interviewDAO = interviewDAO;
+        this.interviewService = interviewService;
         this.contextOffer = contextOffer;
         this.interviewToEdit = interviewToEdit;
         this.returnToDetail = returnToDetail;
@@ -103,6 +107,10 @@ public class InterviewController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         setUpTable();
         loadOfferChoices();
+        if (returnToDetail && contextOffer != null) {
+
+            cbInterviewOffer.setDisable(true);
+        }
         cbInterviewType.getItems().setAll(InterviewType.values());
         cbInterviewOutcome.getItems().setAll(InterviewOutcome.values());
         dpInterviewDate.setValue(LocalDate.now());
@@ -165,18 +173,18 @@ public class InterviewController implements Initializable {
                 throw new IllegalArgumentException("Debes seleccionar un resultado.");
             }
 
-            Interview interview = editingInterview == null ? new Interview() : editingInterview;
+            Interview interview = new Interview();
+
+            if (editingInterview != null) {
+                interview.setId(editingInterview.getId());
+            }
             interview.setOffer(offer);
             interview.setDate(date);
             interview.setType(type);
             interview.setOutcome(outcome);
             interview.setNotes(taInterviewNotes.getText().isBlank() ? null : taInterviewNotes.getText().trim());
 
-            if (interview.getId() == null) {
-                interviewDAO.save(interview);
-            } else {
-                interviewDAO.update(interview);
-            }
+            interviewService.save(interview);
 
             if (returnToDetail && contextOffer != null) {
                 ViewManager.openOfferDetail(contextOffer);
@@ -211,9 +219,18 @@ public class InterviewController implements Initializable {
             return;
         }
 
-        interviewDAO.deleteById(selected.getId());
-        loadInterviews();
-        newInterview(null);
+        try {
+
+            interviewService.deleteById(selected.getId());
+
+            loadInterviews();
+
+            newInterview(null);
+
+        } catch (RuntimeException exception) {
+
+            showError(exception.getMessage());
+        }
     }
 
     /**
@@ -305,14 +322,23 @@ public class InterviewController implements Initializable {
      * @throws RuntimeException si no se pueden consultar las entrevistas
      */
     private void loadInterviews() {
-        List<Interview> interviews = interviewDAO.findAll();
+
+        List<Interview> interviews;
+
         if (returnToDetail && contextOffer != null) {
-            interviews = interviews.stream()
-                    .filter(interview -> contextOffer.getId().equals(interview.getOffer().getId()))
-                    .toList();
+
+            interviews = interviewService.findByOfferId(
+                    contextOffer.getId());
+
+        } else {
+
+            interviews = interviewService.findAll();
         }
+
         tvInterviewsTable.getItems().setAll(interviews);
-        lbInterviewCount.setText(String.valueOf(interviews.size()));
+
+        lbInterviewCount.setText(
+                String.valueOf(interviews.size()));
     }
 
     private void fillForm(Interview interview) {

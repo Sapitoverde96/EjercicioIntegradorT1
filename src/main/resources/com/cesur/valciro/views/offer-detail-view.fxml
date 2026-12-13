@@ -134,7 +134,7 @@
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="10.0">
                      <children>
-                        <Label text="Entrevistas">
+                        <Label text="Historial de entrevistas">
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font>

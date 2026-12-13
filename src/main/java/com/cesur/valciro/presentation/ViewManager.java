@@ -13,7 +13,7 @@ import com.cesur.valciro.presentation.controllers.OfferDetailController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
+import com.cesur.valciro.business.services.InterviewService;
 import java.io.IOException;
 import com.cesur.valciro.business.services.StatisticsService;
 import com.cesur.valciro.data.config.SessionFactoryProvider;
@@ -29,7 +29,7 @@ public class ViewManager {
     private static Stage stage;
     private static BasicDAO<Company> companyDAO;
     private static BasicDAO<Offer> offerDAO;
-    private static BasicDAO<Interview> interviewDAO;
+    private static InterviewService interviewService;
     private static Offer selectedOffer;
     private static Offer offerToEdit;
     private static Offer interviewOffer;
@@ -59,11 +59,11 @@ public class ViewManager {
     public static void setDAOs(
             BasicDAO<Company> companyDAO,
             BasicDAO<Offer> offerDAO,
-            BasicDAO<Interview> interviewDAO
-    ) {
+            InterviewService interviewService) {
+
         ViewManager.companyDAO = companyDAO;
         ViewManager.offerDAO = offerDAO;
-        ViewManager.interviewDAO = interviewDAO;
+        ViewManager.interviewService = interviewService;
     }
 
     /**
@@ -114,12 +114,15 @@ public class ViewManager {
                 VIEW_PATH + viewName + VIEW_EXTENSION)
         );
         fxLoader.setControllerFactory(controller -> switch (viewName) {
-            case "offer-view" -> new OfferController(offerDAO, interviewDAO, companyDAO);
+            case "offer-view" -> new OfferController(
+                    offerDAO, interviewService, companyDAO);
             case "create-offer-view" -> new CreateOfferController(offerDAO, companyDAO, offerToEdit);
-            case "offer-detail-view" -> new OfferDetailController(offerDAO, interviewDAO, selectedOffer);
+            case "offer-detail-view" -> new OfferDetailController(
+                    offerDAO, interviewService, selectedOffer);
             case "company-view" -> new CompanyController(companyDAO, offerDAO);
             case "interview-view" -> new InterviewController(
-                    offerDAO, interviewDAO, interviewOffer, interviewToEdit, returnToOfferDetail);
+                    offerDAO, interviewService, interviewOffer,
+                    interviewToEdit, returnToOfferDetail);
             case "statistics-view" -> new StatisticsController(
                     new StatisticsService(
                             SessionFactoryProvider.getSessionFactory(),
