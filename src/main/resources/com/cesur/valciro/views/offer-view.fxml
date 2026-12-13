@@ -254,20 +254,19 @@
                   <Insets bottom="10.0" top="15.0" />
                </padding>
             </Button>
-            <Button fx:id="btContacts"
-                    text="Contactos"
-                    onAction="#goToContacts"
-                    alignment="CENTER"
-                    contentDisplay="TOP"
-                    mnemonicParsing="false"
-                    maxWidth="1.7976931348623157E308"
-                    styleClass="primary-button"
-                    HBox.hgrow="ALWAYS">
+            <Button fx:id="btContacts" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToContacts" styleClass="primary-button" text="Contactos" HBox.hgrow="ALWAYS">
                <padding>
                   <Insets bottom="10.0" top="15.0" />
                </padding>
+               <graphic>
+                  <ImageView fx:id="ivContacts" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../UserGray.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
             </Button>
-            <Button fx:id="btStats" alignment="CENTER" contentDisplay="TOP" onAction="#goToStatistics" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="Estadísticas" HBox.hgrow="ALWAYS">
+            <Button fx:id="btStats" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToStatistics" styleClass="primary-button" text="Estadísticas" HBox.hgrow="ALWAYS">
                <graphic>
                   <ImageView fx:id="ivStats" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>

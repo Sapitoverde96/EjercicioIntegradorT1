@@ -47,41 +47,78 @@ public class OfferController implements Initializable {
     private static final String ALL_COMPANIES = "Todas las empresas";
     private static final String ALL_STATUSES = "Todos los estados";
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    @FXML
     public Pane pnOffers;
+    @FXML
     public Label lbOffers;
+    @FXML
     public HBox hbCard01;
+    @FXML
     public Pane pnPendings;
+    @FXML
     public Label lbPendings;
+    @FXML
     public HBox hbCard02;
+    @FXML
     public Pane pnInterviews;
+    @FXML
     public Label lbInterviews;
+    @FXML
     public HBox hbCard03;
+    @FXML
     public Pane pnOfferSpacer;
+    @FXML
     public Button btClearFilters;
+    @FXML
     public Button btViewOffer;
+    @FXML
     public ImageView ivEditOffer;
+    @FXML
     public Button btEditOffer;
+    @FXML
     public ImageView ivDeleteOffer;
+    @FXML
     public Button btDeleteOffer;
+    @FXML
     public BorderPane bpInteriorPane;
+    @FXML
     public Pane pnLogo;
+    @FXML
     public Label lbTitle;
+    @FXML
     public Pane pnSpacer;
+    @FXML
     public ImageView ivAddIcon;
+    @FXML
     public Button btNewOffer;
+    @FXML
     public HBox hbUpperBar;
+    @FXML
     public ImageView ivOffers;
+    @FXML
     public Button btOffers;
+    @FXML
     public ImageView ivCompanies;
+    @FXML
     public Button btCompanies;
+    @FXML
     public ImageView ivInterviews;
+    @FXML
     public Button btInterviews;
+    @FXML
     public ImageView ivStats;
+    @FXML
     public Button btStats;
+    @FXML
     public ImageView ivAI;
+    @FXML
     public Button btAI;
+    @FXML
     public HBox hbLowerBar;
+    @FXML
     public BorderPane bpExteriorPane;
+    @FXML
+    public Button btContacts;
 
     @FXML
     private TableView<Offer> tvOffersTable;
@@ -120,6 +157,10 @@ public class OfferController implements Initializable {
     private final InterviewService interviewService;
     private final BasicDAO<Company> companyDAO;
     private final ObservableList<Offer> allOffers = FXCollections.observableArrayList();
+    @FXML
+    private ImageView ivContacts;
+    @FXML
+    private ImageView ivViewOffer;
 
     /**
      * Crea el controlador con los datos que necesita la pantalla de candidaturas.

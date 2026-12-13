@@ -143,6 +143,12 @@
 #btInterviews #ivInterviews {
     -fx-image: url("./CalendarGray.png");
 }
+#btContacts #ivContacts {
+    -fx-image: url("./UserGray.png");
+}
+#btStats #ivStats {
+    -fx-image: url("./ChartGray.png");
+}
 #btViewOffer #ivViewOffer {
     -fx-image: url("./EyeGray.png");
 }
@@ -167,6 +173,16 @@
 #btInterviews:pressed #ivInterviews,
 #btInterviews:focused #ivInterviews {
     -fx-image: url("./CalendarGreen.png");
+}
+#btContacts:hover   #ivContacts,
+#btContacts:pressed #ivContacts,
+#btContacts:focused #ivContacts {
+    -fx-image: url("./UserGreen.png");
+}
+#btStats:hover   #ivStats,
+#btStats:pressed #ivStats,
+#btStats:focused #ivStats {
+    -fx-image: url("./ChartGreen.png");
 }
 #btViewOffer:hover   #ivViewOffer,
 #btViewOffer:pressed #ivViewOffer,
