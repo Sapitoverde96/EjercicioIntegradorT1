@@ -29,12 +29,12 @@
                </font>
             </Label>
             <Pane fx:id="pnSpacer" prefHeight="60.0" prefWidth="566.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="btBack" mnemonicParsing="false" onAction="#back" styleClass="primary-button" text="Volver">
+            <Button fx:id="btBack" mnemonicParsing="false" onAction="#back" prefHeight="38.0" styleClass="primary-button" text="Volver">
                <padding>
                   <Insets bottom="10.0" left="25.0" right="25.0" top="10.0" />
                </padding>
             </Button>
-            <Button fx:id="btEditOffer" mnemonicParsing="false" onAction="#editOffer" styleClass="secondary-button" text="Editar candidatura">
+            <Button fx:id="btEditOffer" mnemonicParsing="false" onAction="#editOffer" prefHeight="38.0" styleClass="secondary-button" text="Editar candidatura">
                <graphic>
                   <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>

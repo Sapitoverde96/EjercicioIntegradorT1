@@ -264,6 +264,22 @@ public class InterviewController implements Initializable {
     }
 
     /**
+     * Abre la pantalla de contactos.
+     */
+    @FXML
+    public void goToContacts(ActionEvent actionEvent) {
+        ViewManager.changeToWithInjection("contact-view", "Jobflow: Contactos profesionales");
+    }
+
+    /**
+     * Abre la pantalla de estadísticas.
+     */
+    @FXML
+    public void goToStatistics(ActionEvent actionEvent) {
+        ViewManager.changeToWithInjection("statistics-view", "Jobflow: Estadísticas");
+    }
+
+    /**
      * Configura las columnas de la tabla de entrevistas y el formato de la fecha.
      */
     private void setUpTable() {

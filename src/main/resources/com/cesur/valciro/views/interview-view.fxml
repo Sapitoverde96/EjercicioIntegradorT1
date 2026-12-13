@@ -20,19 +20,19 @@
    <top>
       <HBox fx:id="hbUpperBar" alignment="CENTER_LEFT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <Pane fx:id="pnLogo" prefHeight="48.0" prefWidth="58.0" styleClass="logo" />
-            <Label fx:id="lbTitle" prefHeight="35.0" prefWidth="147.0" text="Entrevistas">
+            <Pane fx:id="pnLogo" prefHeight="48.0" prefWidth="48.0" styleClass="logo" />
+            <Label fx:id="lbTitle" text="Entrevistas">
                <font>
                   <Font name="System Bold" size="24.0" />
                </font>
             </Label>
-            <Pane fx:id="pnSpacer" prefHeight="60.0" prefWidth="745.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="btBack" mnemonicParsing="false" onAction="#back" prefHeight="37.0" prefWidth="124.0" styleClass="primary-button" text="Volver">
+            <Pane fx:id="pnSpacer" prefHeight="60.0" prefWidth="566.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btBack" mnemonicParsing="false" onAction="#back" prefHeight="38.0" styleClass="primary-button" text="Volver">
                <padding>
                   <Insets bottom="10.0" left="25.0" right="25.0" top="10.0" />
                </padding>
             </Button>
-            <Button fx:id="btNewInterview" mnemonicParsing="false" onAction="#newInterview" prefHeight="37.0" prefWidth="180.0" styleClass="secondary-button" text="Nueva entrevista">
+            <Button fx:id="btNewInterview" mnemonicParsing="false" onAction="#newInterview" prefHeight="38.0" styleClass="secondary-button" text="Nueva entrevista">
                <graphic>
                   <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -177,9 +177,9 @@
          <children>
             <Button fx:id="btOffers" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToOffers" styleClass="primary-button" text="Candidaturas" HBox.hgrow="ALWAYS">
                <graphic>
-                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="ivOffers" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../BriefcaseGray.png" />
+                        <Image url="@../BriefcaseGreen.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -189,7 +189,7 @@
             </Button>
             <Button fx:id="btCompanies" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToCompanies" styleClass="primary-button" text="Empresas" HBox.hgrow="ALWAYS">
                <graphic>
-                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="ivCompanies" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../BuildingGray.png" />
                      </image>
@@ -201,9 +201,45 @@
             </Button>
             <Button fx:id="btInterviews" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToInterviews" styleClass="primary-button" text="Entrevistas" HBox.hgrow="ALWAYS">
                <graphic>
-                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="ivInterviews" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../CalendarGreen.png" />
+                        <Image url="@../CalendarGray.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <padding>
+                  <Insets bottom="10.0" top="15.0" />
+               </padding>
+            </Button>
+            <Button fx:id="btContacts" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToContacts" styleClass="primary-button" text="Contactos" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="10.0" top="15.0" />
+               </padding>
+               <graphic>
+                  <ImageView fx:id="ivContacts" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../UserGray.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btStats" alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToStatistics" styleClass="primary-button" text="Estadísticas" HBox.hgrow="ALWAYS">
+               <graphic>
+                  <ImageView fx:id="ivStats" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../ChartGreen.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <padding>
+                  <Insets bottom="10.0" top="15.0" />
+               </padding>
+            </Button>
+            <Button fx:id="btAI" alignment="CENTER" contentDisplay="TOP" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="Asistente IA" HBox.hgrow="ALWAYS">
+               <graphic>
+                  <ImageView fx:id="ivAI" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../SparklesLight.png" />
                      </image>
                   </ImageView>
                </graphic>

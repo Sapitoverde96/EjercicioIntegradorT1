@@ -152,4 +152,44 @@ public class StatisticsController implements Initializable {
                 "Jobflow: Candidaturas"
         );
     }
+
+    /**
+     * Abre la pantalla de candidaturas.
+     */
+    @FXML
+    public void goToOffers(ActionEvent actionEvent) {
+        ViewManager.changeToWithInjection("offer-view", "Jobflow: Candidaturas");
+    }
+
+    /**
+     * Abre la pantalla de empresas.
+     */
+    @FXML
+    public void goToCompanies(ActionEvent actionEvent) {
+        ViewManager.changeToWithInjection("company-view", "Jobflow: Empresas");
+    }
+
+    /**
+     * Abre la pantalla de entrevistas.
+     */
+    @FXML
+    public void goToInterviews(ActionEvent actionEvent) {
+        ViewManager.openInterviewManager(null, null, false);
+    }
+
+    /**
+     * Abre la pantalla de contactos.
+     */
+    @FXML
+    public void goToContacts(ActionEvent actionEvent) {
+        ViewManager.changeToWithInjection("contact-view", "Jobflow: Contactos profesionales");
+    }
+
+    /**
+     * Abre la pantalla de estadísticas.
+     */
+    @FXML
+    public void goToStatistics(ActionEvent actionEvent) {
+        ViewManager.changeToWithInjection("statistics-view", "Jobflow: Estadísticas");
+    }
 }
