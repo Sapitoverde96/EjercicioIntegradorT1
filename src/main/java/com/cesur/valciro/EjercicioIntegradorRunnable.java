@@ -6,6 +6,8 @@ import com.cesur.valciro.data.dao.CompanyDAO;
 import com.cesur.valciro.data.dao.InterviewDAO;
 import com.cesur.valciro.data.dao.OfferDAO;
 import com.cesur.valciro.presentation.ViewManager;
+import com.cesur.valciro.data.config.SessionFactoryProvider;
+import org.hibernate.SessionFactory;
 
 import javafx.application.Application;
 import javafx.scene.image.Image;
@@ -20,9 +22,12 @@ public class EjercicioIntegradorRunnable extends Application {
     /**
      * Inicializa JavaFX
      */
+    private SessionFactory sessionFactory;
     @Override
     public void start(Stage stage) throws IOException {
         DatabaseInitializer.init(DatasourceFactory.getDataSource());
+        sessionFactory = //CAMBIOS HU14
+                SessionFactoryProvider.getSessionFactory();
         Image appIcon = new Image(Objects
                 .requireNonNull(getClass().getResourceAsStream("/com/cesur/valciro/JobflowLogo.png"))
         );
@@ -35,5 +40,13 @@ public class EjercicioIntegradorRunnable extends Application {
         );
         ViewManager.changeToWithInjection("offer-view", "Jobflow: Candidaturas");
         stage.show();
+    }
+
+    @Override //CAMBIOS HU14
+    public void stop() {
+
+        if (sessionFactory != null) {
+            sessionFactory.close();
+        }
     }
 }

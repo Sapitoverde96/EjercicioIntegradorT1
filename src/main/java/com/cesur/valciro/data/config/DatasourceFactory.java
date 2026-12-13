@@ -13,7 +13,7 @@ import java.util.Properties;
 public class DatasourceFactory {
     /** Nombre del fichero con los ajustes de la base de datos. */
     private static final String PROPERTIES_FILE = "database.properties";
-    private static final String DEFAULT_URL = "jdbc:mysql://localhost:32768/database";
+    static final String DEFAULT_URL = "jdbc:mysql://localhost:32768/database";
 
     private static DataSource datasource = null;
 
@@ -58,7 +58,7 @@ public class DatasourceFactory {
      * @return los ajustes leídos
      * @throws RuntimeException si no se puede leer el fichero
      */
-    private static Properties loadProperties() {
+     static Properties loadProperties() {
         Properties properties = new Properties();
         Path externalFile = Path.of(PROPERTIES_FILE);
         try (InputStream inputStream = Files.isRegularFile(externalFile)
@@ -82,7 +82,7 @@ public class DatasourceFactory {
      * @param properties      ajustes leídos del fichero
      * @return el valor encontrado o {@code defaultValue} si no hay ninguno
      */
-    private static String setting(String propertyName, String environmentName,
+     static String setting(String propertyName, String environmentName,
                                   Properties properties, String defaultValue) {
         String systemValue = System.getProperty(propertyName);
         if (systemValue != null) {
