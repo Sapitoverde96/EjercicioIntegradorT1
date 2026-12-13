@@ -149,6 +149,9 @@
 #btStats #ivStats {
     -fx-image: url("./ChartGray.png");
 }
+#btClearFilters #ivClearFilters {
+    -fx-image: url("./RefreshGray.png");
+}
 #btViewOffer #ivViewOffer {
     -fx-image: url("./EyeGray.png");
 }
@@ -183,6 +186,11 @@
 #btStats:pressed #ivStats,
 #btStats:focused #ivStats {
     -fx-image: url("./ChartGreen.png");
+}
+#btClearFilters:hover   #ivClearFilters,
+#btClearFilters:pressed #ivClearFilters,
+#btClearFilters:focused #ivClearFilters {
+    -fx-image: url("./RefreshGreen.png");
 }
 #btViewOffer:hover   #ivViewOffer,
 #btViewOffer:pressed #ivViewOffer,
