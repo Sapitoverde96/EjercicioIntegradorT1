@@ -29,12 +29,9 @@
         </property>
 
         <mapping class="com.cesur.valciro.business.models.Company"/>
-
         <mapping class="com.cesur.valciro.business.models.Offer"/>
-
-        <mapping class="com.cesur.valciro.business.models.Company"/>
-
-        <mapping class="com.cesur.valciro.business.models.Offer"/>
+        <mapping class="com.cesur.valciro.business.models.Interview"/>
+        <mapping class="com.cesur.valciro.business.models.Contact"/>
 
     </session-factory>
 

@@ -34,3 +34,36 @@ CREATE TABLE IF NOT EXISTS interview(
         REFERENCES offer(id)
         ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS contact(
+                                      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                                      name VARCHAR(80) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    phone VARCHAR(30),
+    company_id BIGINT NOT NULL,
+    position VARCHAR(80) NOT NULL,
+    date DATE NOT NULL,
+    notes VARCHAR(255),
+
+    CONSTRAINT fk_contact_company
+    FOREIGN KEY (company_id)
+    REFERENCES company(id)
+    ON DELETE CASCADE
+    );
+
+CREATE TABLE IF NOT EXISTS contact_offer(
+                                            contact_id BIGINT NOT NULL,
+                                            offer_id BIGINT NOT NULL,
+
+                                            PRIMARY KEY (contact_id, offer_id),
+
+    CONSTRAINT fk_contact_offer_contact
+    FOREIGN KEY (contact_id)
+    REFERENCES contact(id)
+    ON DELETE CASCADE,
+
+    CONSTRAINT fk_contact_offer_offer
+    FOREIGN KEY (offer_id)
+    REFERENCES offer(id)
+    ON DELETE CASCADE
+    );
