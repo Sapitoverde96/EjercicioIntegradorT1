@@ -1,7 +1,11 @@
 package com.cesur.valciro.business.models;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import java.time.LocalDate;
 import java.util.Locale;
@@ -9,7 +13,8 @@ import java.util.Locale;
 /**
  * Candidatura a una oferta de empleo.
  */
-@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "offer")
 public class Offer {
@@ -43,6 +48,8 @@ public class Offer {
 
     @Column(name = "salary")
     private Double salary;
+    @OneToMany(mappedBy = "offer", fetch = FetchType.LAZY)
+    private List<Interview> interviews = new ArrayList<>();
 
     public OfferStatus getStatus() {
         return status == null
