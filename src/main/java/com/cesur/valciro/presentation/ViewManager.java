@@ -13,6 +13,9 @@ import com.cesur.valciro.presentation.controllers.OfferDetailController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import com.cesur.valciro.business.services.ContactService;
+import com.cesur.valciro.data.repositories.ContactRepository;
+import com.cesur.valciro.presentation.controllers.ContactController;
 import com.cesur.valciro.business.services.InterviewService;
 import java.io.IOException;
 import com.cesur.valciro.business.services.StatisticsService;
@@ -126,6 +129,12 @@ public class ViewManager {
                     new StatisticsService(
                             SessionFactoryProvider.getSessionFactory(),
                             new StatisticsRepository()
+                    )
+            );
+            case "contact-view" -> new ContactController(
+                    new ContactService(
+                            SessionFactoryProvider.getSessionFactory(),
+                            new ContactRepository()
                     )
             );
             default -> throw new IllegalArgumentException("Invalid view name: " + viewName);

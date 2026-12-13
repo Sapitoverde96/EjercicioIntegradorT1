@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1280"
+            prefHeight="800"
+            styleClass="background-color"
+            stylesheets="@../style.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cesur.valciro.presentation.controllers.ContactController">
+
+    <top>
+        <HBox fx:id="hbUpperBar"
+              alignment="CENTER_LEFT"
+              spacing="15">
+
+            <padding>
+                <Insets top="20" bottom="20"
+                        left="20" right="20"/>
+            </padding>
+
+            <Pane prefWidth="48"
+                  prefHeight="48"
+                  styleClass="logo"/>
+
+            <Label text="Jobflow — Contactos profesionales"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Button text="Volver"
+                    onAction="#back"
+                    styleClass="primary-button"/>
+
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+
+            <content>
+                <VBox spacing="20">
+
+                    <padding>
+                        <Insets top="20" bottom="20"
+                                left="20" right="20"/>
+                    </padding>
+
+                    <HBox spacing="20">
+
+                        <VBox spacing="15"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="card">
+
+                            <padding>
+                                <Insets top="15" bottom="15"
+                                        left="15" right="15"/>
+                            </padding>
+
+                            <Label text="Contactos registrados"
+                                   style="-fx-font-size: 18px;
+                                          -fx-font-weight: bold;"/>
+
+                            <TableView fx:id="tvContacts"
+                                       prefHeight="400">
+
+                                <columns>
+
+                                    <TableColumn fx:id="tcName"
+                                                 text="Nombre"
+                                                 prefWidth="130"/>
+
+                                    <TableColumn fx:id="tcEmail"
+                                                 text="Email"
+                                                 prefWidth="155"/>
+
+                                    <TableColumn fx:id="tcPhone"
+                                                 text="Teléfono"
+                                                 prefWidth="100"/>
+
+                                    <TableColumn fx:id="tcCompany"
+                                                 text="Empresa"
+                                                 prefWidth="110"/>
+
+                                    <TableColumn fx:id="tcPosition"
+                                                 text="Puesto"
+                                                 prefWidth="110"/>
+
+                                    <TableColumn fx:id="tcDate"
+                                                 text="Fecha"
+                                                 prefWidth="100"/>
+
+                                </columns>
+
+                            </TableView>
+
+                            <HBox spacing="10">
+
+                                <Button text="Nuevo contacto"
+                                        onAction="#newContact"
+                                        styleClass="secondary-button"/>
+
+                                <Button text="Eliminar"
+                                        onAction="#deleteContact"
+                                        styleClass="delete-button"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              prefWidth="350"
+                              styleClass="card">
+
+                            <padding>
+                                <Insets top="15" bottom="15"
+                                        left="15" right="15"/>
+                            </padding>
+
+                            <Label fx:id="lbFormTitle"
+                                   text="Nuevo contacto"
+                                   style="-fx-font-size: 18px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Nombre"/>
+
+                            <TextField fx:id="tfName"
+                                       styleClass="default-input"/>
+
+                            <Label text="Correo electrónico"/>
+
+                            <TextField fx:id="tfEmail"
+                                       styleClass="default-input"/>
+
+                            <Label text="Teléfono"/>
+
+                            <TextField fx:id="tfPhone"
+                                       styleClass="default-input"/>
+
+                            <Label text="Empresa actual"/>
+
+                            <ChoiceBox fx:id="cbCompany"
+                                       prefWidth="320"/>
+
+                            <Label text="Puesto"/>
+
+                            <TextField fx:id="tfPosition"
+                                       styleClass="default-input"/>
+
+                            <Label text="Fecha del último contacto"/>
+
+                            <DatePicker fx:id="dpDate"/>
+
+                            <Label text="Notas personales"/>
+
+                            <TextArea fx:id="taNotes"
+                                      prefRowCount="3"
+                                      wrapText="true"/>
+
+                            <Button text="Guardar contacto"
+                                    onAction="#saveContact"
+                                    styleClass="secondary-button"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <VBox spacing="10"
+                          styleClass="card">
+
+                        <padding>
+                            <Insets top="15" bottom="15"
+                                    left="15" right="15"/>
+                        </padding>
+
+                        <Label text="Candidaturas vinculadas"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;"/>
+
+                        <HBox spacing="10">
+
+                            <ChoiceBox fx:id="cbOffer"
+                                       prefWidth="400"/>
+
+                            <Button text="Vincular candidatura"
+                                    onAction="#linkOffer"
+                                    styleClass="secondary-button"/>
+
+                            <Button text="Desvincular"
+                                    onAction="#unlinkOffer"
+                                    styleClass="delete-button"/>
+
+                        </HBox>
+
+                        <TableView fx:id="tvLinkedOffers"
+                                   prefHeight="180">
+
+                            <columns>
+
+                                <TableColumn fx:id="tcLinkedOffer"
+                                             text="Candidatura"
+                                             prefWidth="350"/>
+
+                                <TableColumn fx:id="tcLinkedCompany"
+                                             text="Empresa"
+                                             prefWidth="250"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+                </VBox>
+            </content>
+
+        </ScrollPane>
+    </center>
+
+</BorderPane>
