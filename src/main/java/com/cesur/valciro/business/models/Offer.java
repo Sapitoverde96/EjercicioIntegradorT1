@@ -1,24 +1,59 @@
 package com.cesur.valciro.business.models;
 
+import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 /**
- * Datos de una oferta de empleo publicada por una empresa.
+ * Candidatura a una oferta de empleo.
  */
 @Data
+@Entity
+@Table(name = "offer")
 public class Offer {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
+
+    @Column(name = "title", nullable = false)
     private String title;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "company_id", nullable = false)
     private Company company;
-    private OfferStatus status;
+
+    @Column(name = "status", nullable = false)
+    private String status;
+
+    @Column(name = "date", nullable = false)
     private LocalDate date;
-    /** Enlace a la oferta original. */
+
+    @Column(name = "link")
     private String link;
+
+    @Column(name = "description")
     private String description;
-    /** Notas añadidas sobre la oferta. */
+
+    @Column(name = "notes")
     private String notes;
-    /** Salario ofrecido. */
+
+    @Column(name = "salary")
     private Double salary;
+
+    public OfferStatus getStatus() {
+        return status == null
+                ? null
+                : OfferStatus.valueOf(
+                status.toUpperCase(Locale.ROOT));
+    }
+
+    public void setStatus(OfferStatus status) {
+        this.status = status == null
+                ? null
+                : status.name().toLowerCase(Locale.ROOT);
+    }
 }
