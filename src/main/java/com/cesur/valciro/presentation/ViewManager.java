@@ -17,6 +17,8 @@ import com.cesur.valciro.business.services.ContactService;
 import com.cesur.valciro.data.repositories.ContactRepository;
 import com.cesur.valciro.presentation.controllers.ContactController;
 import com.cesur.valciro.business.services.InterviewService;
+import com.cesur.valciro.business.services.OfferNoteService;
+import com.cesur.valciro.data.repositories.OfferNoteRepository;
 import java.io.IOException;
 import com.cesur.valciro.business.services.StatisticsService;
 import com.cesur.valciro.data.config.SessionFactoryProvider;
@@ -120,7 +122,12 @@ public class ViewManager {
                     offerDAO, interviewService, companyDAO);
             case "create-offer-view" -> new CreateOfferController(offerDAO, companyDAO, offerToEdit);
             case "offer-detail-view" -> new OfferDetailController(
-                    offerDAO, interviewService, selectedOffer);
+                    offerDAO, interviewService,
+                    new OfferNoteService(
+                            SessionFactoryProvider.getSessionFactory(),
+                            new OfferNoteRepository()
+                    ),
+                    selectedOffer);
             case "company-view" -> new CompanyController(companyDAO, offerDAO);
             case "interview-view" -> new InterviewController(
                     offerDAO, interviewService, interviewOffer,

@@ -67,3 +67,14 @@ CREATE TABLE IF NOT EXISTS contact_offer(
     REFERENCES offer(id)
     ON DELETE CASCADE
     );
+
+CREATE TABLE IF NOT EXISTS offer_note(
+    id       BIGINT AUTO_INCREMENT PRIMARY KEY,
+    offer_id BIGINT       NOT NULL,
+    date     DATE         NOT NULL,
+    content  VARCHAR(500) NOT NULL,
+
+    CONSTRAINT fk_offer_note_offer FOREIGN KEY (offer_id)
+        REFERENCES offer(id)
+        ON DELETE CASCADE
+);

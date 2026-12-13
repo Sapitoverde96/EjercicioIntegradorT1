@@ -141,6 +141,7 @@ La primera vez que arranque con la tabla `offer` vacía, la aplicación importa 
 company(id, name, industry, website, date)
 offer(id, title, company_id FK, status, date, link, description, notes, salary)
 interview(id, offer_id FK, date, notes, type, outcome)
+offer_note(id, offer_id FK, date, content)
 ```
 
 Las relaciones utilizan `ON DELETE CASCADE`: al borrar una empresa se eliminan sus ofertas y las entrevistas asociadas. Al borrar una oferta se eliminan sus entrevistas.

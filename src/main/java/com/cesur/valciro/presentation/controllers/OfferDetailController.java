@@ -4,7 +4,12 @@ import com.cesur.valciro.business.models.Interview;
 import com.cesur.valciro.business.models.InterviewOutcome;
 import com.cesur.valciro.business.models.InterviewType;
 import com.cesur.valciro.business.models.Offer;
+import com.cesur.valciro.business.models.OfferNote;
+import com.cesur.valciro.business.services.OfferNoteService;
 import com.cesur.valciro.data.dao.BasicDAO;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextArea;
+import javafx.scene.text.Text;
 import com.cesur.valciro.presentation.ViewManager;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -63,9 +68,20 @@ public class OfferDetailController implements Initializable {
     private TableColumn<Interview, InterviewOutcome> tcDetailInterviewOutcome;
     @FXML
     private TableColumn<Interview, String> tcDetailInterviewNotes;
+    @FXML
+    private TableView<OfferNote> tvOfferNotes;
+    @FXML
+    private TableColumn<OfferNote, LocalDate> tcOfferNoteDate;
+    @FXML
+    private TableColumn<OfferNote, String> tcOfferNoteContent;
+    @FXML
+    private DatePicker dpNoteDate;
+    @FXML
+    private TextArea taNoteContent;
 
     private final BasicDAO<Offer> offerDAO;
     private final InterviewService interviewService;
+    private final OfferNoteService noteService;
     private Offer offer;
 
     /**
@@ -77,21 +93,24 @@ public class OfferDetailController implements Initializable {
     public OfferDetailController(
             BasicDAO<Offer> offerDAO,
             InterviewService interviewService,
+            OfferNoteService noteService,
             Offer offer) {
 
         this.offerDAO = offerDAO;
         this.interviewService = interviewService;
+        this.noteService = noteService;
         this.offer = offer;
     }
 
     /**
-     * Cyarga la candidatura y sus entrevistas y muestra sus datos en pantalla.
+     * Cyarga la candidatura, sus entrevistas y sus notas y muestra los datos en pantalla.
      *
      * @throws RuntimeException si no se pueden cargar los datos
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setUpTable();
+        setUpNotes();
         if (offer == null) {
             ViewManager.changeToWithInjection("offer-view", "Jobflow: Candidaturas");
             return;
@@ -99,6 +118,7 @@ public class OfferDetailController implements Initializable {
         offerDAO.findById(offer.getId()).ifPresent(found -> offer = found);
         renderOffer();
         loadInterviews();
+        loadNotes();
     }
 
     /**
@@ -173,6 +193,69 @@ public class OfferDetailController implements Initializable {
     }
 
     /**
+     * Guarda la nota escrita en el formulario. Si hay una nota seleccionada en la
+     * tabla la actualiza, y si no, crea una nueva.
+     */
+    @FXML
+    public void saveNote(ActionEvent actionEvent) {
+        OfferNote selected = tvOfferNotes.getSelectionModel().getSelectedItem();
+
+        OfferNote note = new OfferNote();
+        note.setId(selected == null ? null : selected.getId());
+        note.setOffer(offer);
+        note.setDate(dpNoteDate.getValue());
+        note.setContent(taNoteContent.getText().trim());
+
+        try {
+            noteService.save(note);
+            loadNotes();
+            clearNoteForm();
+        } catch (RuntimeException exception) {
+            showError(exception.getMessage());
+        }
+    }
+
+    /**
+     * Vacía el formulario para escribir una nota nueva.
+     */
+    @FXML
+    public void newNote(ActionEvent actionEvent) {
+        clearNoteForm();
+    }
+
+    /**
+     * Pide confirmación y borra la nota seleccionada en la tabla.
+     * Si no hay ninguna seleccionada, muestra un aviso.
+     */
+    @FXML
+    public void deleteNote(ActionEvent actionEvent) {
+        OfferNote selected = tvOfferNotes.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showError("Selecciona una nota de la tabla.");
+            return;
+        }
+
+        ButtonType cancel = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType delete = new ButtonType("Eliminar", ButtonBar.ButtonData.OK_DONE);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar la nota del " + selected.getDate().format(DATE_FORMAT) + "?",
+                cancel, delete);
+        alert.setTitle("Eliminar nota");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isEmpty() || result.get() != delete) {
+            return;
+        }
+
+        try {
+            noteService.deleteById(selected.getId());
+            loadNotes();
+            clearNoteForm();
+        } catch (RuntimeException exception) {
+            showError(exception.getMessage());
+        }
+    }
+
+    /**
      * Vuelve a la pantalla de candidaturas.
      *
      * @param actionEvent evento que dispara la acción
@@ -233,6 +316,70 @@ public class OfferDetailController implements Initializable {
                 new SimpleObjectProperty<>(row.getValue().getOutcome()));
         tcDetailInterviewNotes.setCellValueFactory(row -> new SimpleStringProperty(
                 row.getValue().getNotes() == null ? "-" : row.getValue().getNotes()));
+    }
+
+    /**
+     * Configura la tabla de notas. Al seleccionar una nota, sus datos pasan al formulario.
+     */
+    private void setUpNotes() {
+        tcOfferNoteDate.setCellValueFactory(row -> new SimpleObjectProperty<>(row.getValue().getDate()));
+        tcOfferNoteDate.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                setText(empty || date == null ? null : date.format(DATE_FORMAT));
+            }
+        });
+        tcOfferNoteContent.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getContent()));
+        tcOfferNoteContent.setCellFactory(column -> new TableCell<>() {
+            private final Text text = new Text();
+
+            {
+                // El texto se ajusta al ancho de la columna para leer la nota entera
+                text.wrappingWidthProperty().bind(column.widthProperty().subtract(12));
+                setPrefHeight(USE_COMPUTED_SIZE);
+                // Mismo color que el resto de celdas, también con la fila seleccionada
+                text.fillProperty().bind(textFillProperty());
+            }
+
+            @Override
+            protected void updateItem(String content, boolean empty) {
+                super.updateItem(content, empty);
+                if (empty || content == null) {
+                    setGraphic(null);
+                } else {
+                    text.setText(content);
+                    setGraphic(text);
+                }
+            }
+        });
+        tvOfferNotes.getSelectionModel().selectedItemProperty().addListener((observable, previous, note) -> {
+            if (note != null) {
+                dpNoteDate.setValue(note.getDate());
+                taNoteContent.setText(note.getContent());
+            }
+        });
+        dpNoteDate.setValue(LocalDate.now());
+    }
+
+    /**
+     * Carga en la tabla las notas de la candidatura.
+     */
+    private void loadNotes() {
+        try {
+            tvOfferNotes.getItems().setAll(noteService.findByOfferId(offer.getId()));
+        } catch (RuntimeException exception) {
+            showError("No se pudieron cargar las notas: " + exception.getMessage());
+        }
+    }
+
+    /**
+     * Deja el formulario de notas vacío y con la fecha de hoy.
+     */
+    private void clearNoteForm() {
+        tvOfferNotes.getSelectionModel().clearSelection();
+        dpNoteDate.setValue(LocalDate.now());
+        taNoteContent.clear();
     }
 
     /**

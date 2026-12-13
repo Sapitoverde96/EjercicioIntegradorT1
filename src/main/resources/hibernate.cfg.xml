@@ -32,6 +32,7 @@
         <mapping class="com.cesur.valciro.business.models.Offer"/>
         <mapping class="com.cesur.valciro.business.models.Interview"/>
         <mapping class="com.cesur.valciro.business.models.Contact"/>
+        <mapping class="com.cesur.valciro.business.models.OfferNote"/>
 
     </session-factory>
 
